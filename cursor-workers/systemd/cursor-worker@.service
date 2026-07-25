@@ -1,0 +1,14 @@
+[Unit]
+Description=Cursor self-hosted worker for %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/ubuntu/Projects/cursor-workers/worker.sh %i
+Restart=always
+RestartSec=10
+Environment=CURSOR_WORKERS_ROOT=/home/ubuntu/Projects
+
+[Install]
+WantedBy=default.target

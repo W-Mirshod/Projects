@@ -1,2 +1,4 @@
 *
 !.gitignore
+!cursor-workers/
+!cursor-workers/**
