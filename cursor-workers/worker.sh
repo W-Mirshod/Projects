@@ -42,6 +42,8 @@ fi
 NAME="projects-${PROJECT//[^a-zA-Z0-9._-]/_}"
 HOST="$(hostname -s 2>/dev/null || hostname)"
 DISPLAY_NAME="~/Projects/$PROJECT @ $HOST"
+DATA_DIR="${CURSOR_DATA_DIR:-$HOME/.local/share/cursor-agent/workers/$NAME}"
+mkdir -p "$DATA_DIR"
 
 exec "$CURSOR_AGENT" \
   --api-key "$API_KEY" \
@@ -49,5 +51,6 @@ exec "$CURSOR_AGENT" \
   worker \
   --worker-dir "$DIR" \
   --name "$DISPLAY_NAME" \
+  --data-dir "$DATA_DIR" \
   start \
   --verbose
