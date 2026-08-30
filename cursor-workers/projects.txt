@@ -10,4 +10,5 @@ icps-conference
 job-searcher
 k_flowers
 portfolio
+us-mini-app
 wiut-exam-audit
