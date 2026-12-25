@@ -1,0 +1,12 @@
+{
+  "name": "day-001",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "video": "node tools/video.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "gl": "^8.1.6"
+  }
+}
