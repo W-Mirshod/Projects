@@ -1,4 +1,83 @@
-*
-!.gitignore
-!cursor-workers/
-!cursor-workers/**
+# Secrets and tokens
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+client_secret*.json
+token*.json
+*.token
+secrets/
+.secrets/
+.npmrc
+.netrc
+.pypirc
+
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+.venv/
+venv/
+vendor/
+
+# Build output
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+.vercel/
+.netlify/
+*.tsbuildinfo
+
+# Caches and temporary files
+.cache/
+.parcel-cache/
+.turbo/
+.vite/
+.eslintcache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+coverage/
+tmp/
+*.tmp
+*.bak
+
+# Logs and local data
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Rendered video and audio
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+
+# Editors and systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
