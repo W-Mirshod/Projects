@@ -1,6 +1,6 @@
 # Day 001: flowers grown from their own code
 
-A bouquet drawn letter by letter from the code that makes it. As the code scrolls, each flower grows out of its own lines.
+A bouquet drawn letter by letter from the code that makes it. It opens close on one flower. Then the camera pulls back and the rest grow, each out of its own lines, as the code scrolls below.
 
 Live at [day001.mirshod.uz](https://day001.mirshod.uz)
 
@@ -28,8 +28,8 @@ npm install
 npm run video
 ```
 
-It writes `out/day001.mp4`, a 16 second loop at 1080x1920.
+It writes a 16 second loop, drawn at 1440x2560, to `out/day001-phone-2k.mp4`, and a 1080x1920 copy to `out/day001-phone-1080.mp4`.
 
 ## Fonts
 
-JetBrains Mono and Young Serif, both under the SIL Open Font License. The licences are in `fonts/`.
+JetBrains Mono and Onest, both under the SIL Open Font License. The licences are in `fonts/`.

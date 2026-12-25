@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06302f">
+<meta name="theme-color" content="#08070c">
 <title>Day 001: flowers grown from their own code</title>
 <meta name="description" content="A bouquet drawn letter by letter from the code that makes it. Put a name on the vase and send it.">
 <meta property="og:title" content="Flowers grown from their own code">
@@ -11,33 +11,39 @@
 <meta property="og:image" content="https://day001.mirshod.uz/preview.jpg">
 <meta property="og:url" content="https://day001.mirshod.uz/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306302f'/%3E%3Cg fill='%23ff6a3d'%3E%3Cellipse cx='16' cy='9' rx='4' ry='6'/%3E%3Cellipse cx='16' cy='23' rx='4' ry='6'/%3E%3Cellipse cx='9' cy='16' rx='6' ry='4'/%3E%3Cellipse cx='23' cy='16' rx='6' ry='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffd978'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308070c'/%3E%3Cg fill='%23ff6b74'%3E%3Cellipse cx='16' cy='9' rx='4' ry='6'/%3E%3Cellipse cx='16' cy='23' rx='4' ry='6'/%3E%3Cellipse cx='9' cy='16' rx='6' ry='4'/%3E%3Cellipse cx='23' cy='16' rx='6' ry='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffd978'/%3E%3C/svg%3E">
 <style>
   @font-face { font-family: "JetBrains Mono"; font-weight: 600; src: url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Young Serif"; src: url(fonts/young-serif-latin-400-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Young Serif"; src: url(fonts/young-serif-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; }
+  @font-face { font-family: Onest; font-weight: 500; src: url(fonts/onest-cyrillic-ext-500-normal.woff2) format("woff2"); unicode-range: U+0460-0489, U+0492-04AF, U+04B2-052F; }
+  @font-face { font-family: Onest; font-weight: 500; src: url(fonts/onest-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+  @font-face { font-family: Onest; font-weight: 500; src: url(fonts/onest-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0; }
+  @font-face { font-family: Onest; font-weight: 500; src: url(fonts/onest-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
   * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #06302f; color: #fff3e2; }
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #08070c; color: #fff6f2; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
   #flowers { touch-action: none; cursor: grab; }
   #flowers.held { cursor: grabbing; }
   #flowers.code { cursor: ns-resize; }
-  form { position: fixed; z-index: 2; display: flex; gap: 8px; align-items: center; justify-content: center; transform: translate(-50%, 0); font: 400 17px/1 "Young Serif", Georgia, serif; }
-  label { white-space: nowrap; }
-  input { width: 9.5em; font: inherit; color: inherit; background: #0a4643; border: 1.5px solid #4d9a90; border-radius: 10px; padding: 11px 12px; outline-offset: 2px; user-select: text; -webkit-user-select: text; }
-  input::placeholder { color: #a9d3cb; opacity: 1; }
-  button { font: inherit; color: #06302f; background: #ffd978; border: 0; border-radius: 10px; padding: 13px 14px; cursor: pointer; white-space: nowrap; }
-  button:hover { background: #ffe6a3; }
-  input:focus-visible, button:focus-visible { outline: 3px solid #ff8f66; }
-  #sorry { position: fixed; inset: 0; z-index: 3; display: grid; place-content: end center; padding: 32px 32px 12vh; text-align: center; font: 400 22px/1.4 "Young Serif", Georgia, serif; background: #06302f url(preview.jpg) center 28% / contain no-repeat; }
-  #sorry span { background: #06302f; padding: 12px 18px; border-radius: 10px; }
+  form { position: fixed; z-index: 2; display: flex; gap: 8px; align-items: center; transform: translate(-50%, 0); padding: 5px 5px 5px 18px; border: 1px solid rgba(255, 240, 235, .22); border-radius: 99px; background: rgba(22, 17, 26, .78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font: 500 16px/1 Onest, system-ui, sans-serif; transition: opacity .7s, translate .7s, visibility 0s; }
+  form.later { opacity: 0; visibility: hidden; translate: 0 -10px; }
+  form:focus-within { border-color: #ff7a7a; }
+  form.sent { padding-left: 5px; }
+  label { white-space: nowrap; color: #b9b2bd; }
+  input { width: 8.6em; font: inherit; color: inherit; background: none; border: 0; padding: 11px 0; outline: 0; user-select: text; -webkit-user-select: text; }
+  input::placeholder { color: #8f8996; opacity: 1; }
+  button { font: inherit; color: #14101a; background: #fff6f2; border: 0; border-radius: 99px; padding: 12px 17px; cursor: pointer; white-space: nowrap; transition: background .2s; }
+  button:hover { background: #ffcfc8; }
+  button:focus-visible { outline: 2px solid #ff7a7a; outline-offset: 2px; }
+  #sorry { position: fixed; inset: 0; z-index: 3; display: grid; place-content: end center; padding: 32px 32px 12vh; text-align: center; font: 500 19px/1.4 Onest, system-ui, sans-serif; background: #08070c url(preview.jpg) center 28% / contain no-repeat; }
+  #sorry span { background: #08070c; padding: 12px 18px; border-radius: 10px; }
+  @media (prefers-reduced-motion: reduce) { form { transition: none; } }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <canvas id="words" aria-hidden="true"></canvas>
-<canvas id="flowers" role="img" aria-label="A vase of flowers drawn with the letters of its own source code. The code scrolls beside it, and each flower grows as its lines go by."></canvas>
-<form id="gift"><label for="to">For</label><input id="to" name="to" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="a name"><button>Copy link</button></form>
+<canvas id="flowers" role="img" aria-label="A glowing flower drawn in letters. The view moves back to show a vase, and more flowers open one by one as the code that draws them scrolls by."></canvas>
+<form id="gift" class="later"><label for="to">For</label><input id="to" name="to" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="a name" enterkeyhint="done"><button>Copy link</button></form>
 <p id="sorry" hidden><span>This browser can't draw the moving flowers. Try it in another one.</span></p>
 
 <script id="engine">
@@ -102,8 +108,8 @@ function stemMesh(from, to, bend, thick, letters, cell) {
   }
   return { v: new Float32Array(v), i: new Uint16Array(idx), n: rows * ring };
 }
-function vaseProfile(o) { // rounded shoulders, short neck, open lip
-  const P = [[0.0, 0.5], [0.03, 0.56], [0.16, 0.76], [0.36, 0.94], [0.56, 0.97], [0.74, 0.82], [0.87, 0.58], [0.94, 0.5], [1.0, 0.56]];
+function vaseProfile(o) { // a plain cylinder with a soft foot
+  const P = [[0.0, 0.6], [0.02, 0.7], [0.07, 0.82], [0.16, 0.9], [0.32, 0.95], [0.6, 0.98], [0.86, 0.99], [0.97, 1.0], [1.0, 0.97]];
   return (t) => { let i = 1; while (i < P.length - 1 && t > P[i][0]) i++; const [a, ra] = P[i - 1], [b, rb] = P[i], u = clamp((t - a) / (b - a)), m = (j) => (P[Math.min(P.length - 1, j + 1)][1] - P[Math.max(0, j - 1)][1]) / (P[Math.min(P.length - 1, j + 1)][0] - P[Math.max(0, j - 1)][0]) * (b - a); const u2 = u * u, u3 = u2 * u; return o.wide * ((2 * u3 - 3 * u2 + 1) * ra + (u3 - 2 * u2 + u) * m(i - 1) + (3 * u2 - 2 * u3) * rb + (u3 - u2) * m(i)); };
 }
 function latheMesh(o, foot, letters, cell, from = 0, to = 1, out = 0, round = 1) {
@@ -123,6 +129,8 @@ uniform vec4 uFit;    // world to clip: scale xy, centre xy
 uniform vec4 uCode;   // where this block's first letter is on screen (clip xy), one column, one line
 uniform vec4 uPen;    // letter size in the world, pixels per unit, letters 1 or surface 0, letter size in the code
 uniform float uGrow;
+uniform vec4 uEdge;   // flowers fade out before they reach the code: lowest y, how soft, furthest x, how soft
+uniform vec4 uHush[2]; // loose petals fade behind the words: middle xy, half size xy
 varying vec3 vInk; varying float vGlyph, vShow;
 const vec3 KEY = vec3(-.32, .62, .72);
 vec3 look(vec3 p) { float c = cos(uCam.x), s = sin(uCam.x); p = vec3(p.x * c + p.z * s, p.y, p.z * c - p.x * s); c = cos(uCam.y); s = sin(uCam.y); return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); }
@@ -133,6 +141,8 @@ void put(vec3 p, float e, vec2 cell, float wild) {
   float f = uCam.z / (uCam.z - p.z); vec2 home = p.xy * f * uFit.xy + uFit.zw, src = uCode.xy + cell * uCode.zw;
   float k = 1. - pow(1. - e, 2.3), arc = sin(3.14159 * k);
   vec2 q = mix(src, home, k) + vec2((wild - .5) * .55 * arc * uFit.x / uFit.y, .10 * arc) * (1. - .3 * k);
+  vShow *= mix(1., smoothstep(uEdge.x, uEdge.x + uEdge.y, q.y) * (1. - smoothstep(uEdge.z - uEdge.w, uEdge.z, q.x)), smoothstep(.7, 1., e));
+  for (int i = 0; i < 2; i++) { vec2 d = (q - uHush[i].xy) / uHush[i].zw; vShow *= smoothstep(.75, 1.25, max(abs(d.x), abs(d.y))); }
   gl_Position = vec4(q, mix(-.9, -p.z / 6. - uPen.z * .006, smoothstep(.75, 1., e)), 1.);
   gl_PointSize = mix(uPen.w, max(2., uPen.x * f * uPen.y), smoothstep(0., .5, k));
 }`;
@@ -159,12 +169,12 @@ void main() {
   p = uAt + uAim * p; n = uAim * n; p.x += uSway * (p.y + .6) * (p.y + .6);
   p = look(p); n = look(n); float back = step(n.z, 0.); if (n.z < 0.) n = -n;
   float lit = max(dot(n, KEY), 0.), rim = pow(1. - n.z, 2.5);
-  float deep = mix(1., mix(.40, 1., smoothstep(.0, .72, a.y)), .35 + .65 * k) * mix(.74, 1., smoothstep(0., .5, k + part));
+  float deep = mix(1., mix(.16, 1., smoothstep(.05, .85, a.y)), .45 + .55 * k) * mix(.7, 1., smoothstep(0., .5, k + part));
   float edge = max(smoothstep(.72, 1., abs(u)) * smoothstep(.15, .5, a.y), smoothstep(.86, 1., a.y)) * (1. - part);
-  vec3 ink = mix(mix(uLow, uTip, smoothstep(.15, 1., s) * (.75 + .5 * (seed - .5))), uEye * (.7 + .9 * a.y), part);
-  ink *= (.66 + .5 * lit) * deep * (1. - .16 * back); ink += rim * vec3(.10, .20, .20) * uTip;
+  vec3 ink = mix(mix(uLow, uTip, smoothstep(.35, 1.05, s) * (.8 + .4 * (seed - .5))), uEye * (.7 + .9 * a.y), part);
+  ink *= (.34 + .76 * lit * lit) * deep * (1. - .22 * back); ink += rim * .22 * uTip;
   float fly = 1. - smoothstep(.75, 1., e);
-  vInk = uPen.z > .5 ? mix(ink * 1.42 + (uTip * .16 + .07) * edge, uTip * (.7 + .5 * fract(dust * 3.)), fly) : ink * mix(.80, .92, edge);
+  vInk = uPen.z > .5 ? mix(ink * 1.2 + (uTip * .5 + .04) * edge * deep, uTip * (.7 + .5 * fract(dust * 3.)), fly) : ink * mix(.34, .5, edge);
   vGlyph = c.x; vShow = uPen.z > .5 ? few(e, fract(dust * 7.)) : smoothstep(.72, 1., e);
   put(p, e, c.yz, fract(seed * 13. + a.y));
 }`;
@@ -177,7 +187,7 @@ void main() {
   p.x += uSway * max(0., p.y + .6) * max(0., p.y + .6);
   p = look(p); n = look(n); float lit = max(dot(n, KEY), 0.), face = max(n.z, 0.);
   vec3 ink = mix(uLow, uTip, .15 + .85 * lit) * (.45 + .6 * lit + .12 * seed) + pow(max(0., 1. - n.z), 3.) * .10 * uTip;
-  vInk = uPen.z > .5 ? mix(ink * 1.3, uTip, 1. - smoothstep(.75, 1., e)) : ink * .82; if (n.z < 0.) vInk *= .3;
+  vInk = uPen.z > .5 ? mix(ink * 1.3, uTip, 1. - smoothstep(.75, 1., e)) : ink * .42; if (n.z < 0.) vInk *= .3;
   vUv = vec2(b.w, c.w); vGlyph = c.x; vShow = uPen.z > .5 ? few(e, fract(seed * 7.)) * step(-.1, n.z) : smoothstep(.72, 1., e);
   put(p, e, c.yz, seed);
 }`;
@@ -187,19 +197,29 @@ void main() {
   else { if (vShow < .02 || vShow < fract(sin(dot(floor(gl_FragCoord.xy / 3.), vec2(12.9898, 78.233))) * 43758.5)) discard; gl_FragColor = vec4(vInk, 1.); }
 }`;
 const LABEL = `precision highp float; varying vec2 vUv; varying vec3 vInk; varying float vShow, vGlyph; uniform sampler2D uFont; uniform vec3 uName;
-void main() { float m = texture2D(uFont, vec2(vUv.x, 1. - vUv.y)).a * smoothstep(.5, 1., vShow); if (m < .02) discard; gl_FragColor = vec4(uName * (.55 + .75 * dot(vInk, vec3(.4))), 1.) * m; }`;
+void main() { float m = texture2D(uFont, vec2(vUv.x, 1. - vUv.y)).a * smoothstep(.5, 1., vShow); if (m < .02) discard; gl_FragColor = vec4(uName, 1.) * m; }`;
+// ---- light: the picture is shrunk, blurred twice and laid back over itself
+const SHEET = `attribute vec4 a; varying vec2 vUv; void main() { vUv = a.xy * .5 + .5; gl_Position = vec4(a.xy, 0., 1.); }`;
+const SHRINK = `precision highp float; varying vec2 vUv; uniform sampler2D uFrom; uniform vec2 uStep; uniform float uKeep;
+void main() { vec3 c = vec3(0.); for (int y = 0; y < 4; y++) for (int x = 0; x < 4; x++) c += texture2D(uFrom, vUv + (vec2(float(x), float(y)) - 1.5) * .25 * uStep).rgb; c /= 16.; float m = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * mix(1., smoothstep(.04, .55, m), uKeep), 1.); }`;
+const BLUR = `precision highp float; varying vec2 vUv; uniform sampler2D uFrom; uniform vec2 uStep;
+void main() { vec3 c = texture2D(uFrom, vUv).rgb * .1964; c += (texture2D(uFrom, vUv + uStep * 1.4117).rgb + texture2D(uFrom, vUv - uStep * 1.4117).rgb) * .2969; c += (texture2D(uFrom, vUv + uStep * 3.2941).rgb + texture2D(uFrom, vUv - uStep * 3.2941).rgb) * .0945; c += (texture2D(uFrom, vUv + uStep * 5.1765).rgb + texture2D(uFrom, vUv - uStep * 5.1765).rgb) * .0104; gl_FragColor = vec4(c, 1.); }`;
+const SHINE = `precision highp float; varying vec2 vUv; uniform sampler2D uFrom, uWide; uniform vec4 uAura, uAt; uniform vec2 uShine;
+void main() { float d = length((vUv - uAt.xy) * uAt.zw), n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5) - .5;
+  vec3 c = uAura.rgb * uAura.w * exp(-d * d * 2.2) + texture2D(uFrom, vUv).rgb * uShine.x + texture2D(uWide, vUv).rgb * uShine.y; c = max(vec3(0.), c + n / 255.);
+  gl_FragColor = vec4(c, max(c.r, max(c.g, c.b))); }`;
 
 // ------------------------------------------------------------------ drawing
 // gl: a WebGL context. ctx: the 2D context behind it, for the headline and the code.
 function createBouquet(gl, ctx, recipe, newCanvas, options = {}) {
-  const fine = options.fine ?? 1, CELL = 0.043 / fine, foot = -2.02, mono = '600 100px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace', serif = '"Young Serif", Georgia, serif';
+  const fine = options.fine ?? 1, CELL = 0.043 / fine, foot = -2.02, mono = '600 100px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace', sans = 'Onest, system-ui, sans-serif';
   const program = (vs, fs) => {
     const p = gl.createProgram();
     for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); }
     ["a", "b", "c"].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
     const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u };
   };
-  const petal = program(PETAL, PAINT), still = program(STILL, PAINT), label = program(STILL, LABEL);
+  const petal = program(PETAL, PAINT), still = program(STILL, PAINT), label = program(STILL, LABEL), shrink = program(SHEET, SHRINK), blur = program(SHEET, BLUR), shine = program(SHEET, SHINE);
   const upload = (m) => { const v = gl.createBuffer(), i = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, v); gl.bufferData(gl.ARRAY_BUFFER, m.v, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.i, gl.STATIC_DRAW); return { vb: v, ib: i, n: m.n, tris: m.i.length }; };
   const texture = (canvas, old) => { const t = old ?? gl.createTexture(), d = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data; gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(d.buffer, d.byteOffset, d.byteLength)); gl.generateMipmap(gl.TEXTURE_2D); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
   let font, nameTex; const nameCanvas = newCanvas(1024, 256);
@@ -207,61 +227,89 @@ function createBouquet(gl, ctx, recipe, newCanvas, options = {}) {
   font = texture(sheet);
   let onVase = ""; // the code in the panel shows the name that is on the vase
   const said = (s) => s === JSON.stringify(scene.vase.text) ? JSON.stringify(onVase) : s;
-  function setName(text) { const c = nameCanvas.getContext("2d"); c.clearRect(0, 0, 1024, 256); c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "alphabetic"; let size = 190; do { c.font = `400 ${size}px ${serif}`; size -= 6; } while (c.measureText(text).width > 800 && size > 40); c.fillText(text, 512, 128 + size * 0.3); nameTex = texture(nameCanvas, nameTex); onVase = text; }
+  function setName(text) { const c = nameCanvas.getContext("2d"); c.clearRect(0, 0, 1024, 256); c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "alphabetic"; let size = 190; do { c.font = `500 ${size}px ${sans}`; size -= 6; } while (c.measureText(text).width > 690 && size > 40); c.fillText(text, 512, 128 + size * 0.33); nameTex = texture(nameCanvas, nameTex); onVase = text; }
   setName(scene.vase.text);
 
   // match each call in the recipe with the lines it is written on
   const plants = scene.plants.map((p, i) => {
     const block = recipe.blocks.filter((b) => b.what === "plant")[i], [x, y, z] = p.at, leafy = Boolean(p.kind.blades);
-    const mesh = upload(meshOf(p, block, CELL * (leafy ? 1.15 : 1))), up = (() => { const d = [x * 0.95, 0.55 + Math.max(0, y) * 0.55, z + (leafy ? 0 : p.kind.spike ? 0.05 : p.kind.face ?? 0.75)], l = Math.hypot(...d); return leafy ? [0, 1, 0] : d.map((v) => v / l); })();
+    const mesh = upload(meshOf(p, block, CELL * (leafy ? 1.15 : i ? 1 : 0.74))), up = (() => { const d = [x * 0.95, 0.55 + Math.max(0, y) * 0.55, z + (leafy ? 0 : p.kind.spike ? 0.05 : p.kind.face ?? 0.75)], l = Math.hypot(...d); return leafy ? [0, 1, 0] : d.map((v) => v / l); })();
     const side = (() => { const v = Math.abs(up[1]) > 0.98 ? [1, 0, 0] : [up[2], 0, -up[0]], l = Math.hypot(...v); return v.map((q) => q / l); })(), fwd = [side[1] * up[2] - side[2] * up[1], side[2] * up[0] - side[0] * up[2], side[0] * up[1] - side[1] * up[0]];
     const ink = [].concat(p.ink), stem = leafy ? null : upload(stemMesh([x * 0.16, -0.75, z * 0.16], [x - up[0] * 0.05, y - up[1] * 0.05, z - up[2] * 0.05], 0.12, 0.024, block.letters, CELL * 1.15));
-    return { ...p, block, mesh, stem, aim: new Float32Array([...side, ...up, ...fwd]), low: rgb(ink[0]), tip: rgb(ink[1] ?? ink[0]), eye: rgb(p.eye ?? "#10231f"), pulse: 0 };
+    return { ...p, block, mesh, stem, aim: new Float32Array([...side, ...up, ...fwd]), span: i ? 9 : 4, pen: i ? 1 : 0.76, low: rgb(ink[0]), tip: rgb(ink[1] ?? ink[0]), eye: rgb(p.eye ?? "#10231f"), pulse: 0 };
   });
-  const vb = recipe.blocks.find((b) => b.what === "vase"), vz = scene.vase, vmesh = upload(latheMesh(vz, foot, vb.letters, CELL * 1.25)), band = upload(latheMesh(vz, foot, vb.letters, CELL * 1.5, 0.27, 0.72, 0.012, 0.36));
+  const vb = recipe.blocks.find((b) => b.what === "vase"), vz = scene.vase, vmesh = upload(latheMesh(vz, foot, vb.letters, CELL * 1.25)), band = upload(latheMesh(vz, foot, vb.letters, CELL * 1.5, 0.42, 0.64, 0.02, 0.42));
   const COUNT = recipe.lines.length, LAST = COUNT + 9, ROUND = COUNT + 2, SPAN = 9;
+  // the first plant is the one the camera starts on
+  const star = plants[0], heart = [0, 1, 2].map((i) => star.at[i] + star.aim[3 + i] * star.size * 0.3), OPEN = star.block.from + star.span - 0.4, WIDE = OPEN + 12;
+  // loose petals, always falling, back where they started every 16 seconds
+  const falling = (() => { const r = dice(21), petal = { wide: 0.6, tip: 0.3, curl: 26, cup: 0.8 }, kind = { rings: [[1, 40, 1]], petal }, mesh = upload(meshOf({ kind, size: 0.3 }, star.block, CELL * 0.8));
+    const all = Array.from({ length: 34 }, (_, i) => ({ x: (r() - 0.5) * 6.4, y: r(), z: -1.6 + 4.2 * r(), laps: r() < 0.75 ? 1 : 2, swing: r() * TAU, a: r() * TAU, b: r() * TAU, ta: r() < 0.5 ? 1 : -1, tb: r() < 0.5 ? 2 : -1, ink: i % 3 })); for (const q of all) if (Math.abs(q.x) < 0.95) q.z = -1.5 - q.z * 0.2; return { mesh, petal, all }; })(); // none falls in front of the name
+  const tint = [star, plants.find((p) => p.kind.rings && p.kind !== star.kind) ?? star, star].map((p) => [p.low, p.tip]);
+  const quad = (() => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 0, 1, 1, -1, 0, 1, -1, 1, 0, 1, 1, 1, 0, 1]), gl.STATIC_DRAW); [0, 1, 2].forEach((i) => gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 16, 0)); return b; })();
+  const smoothTexture = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
+  const rooms = { size: "" }; // small pictures for the glow, made again when the window changes
+  function glowRooms(W, H) {
+    if (rooms.size === W + "x" + H) return rooms; rooms.size = W + "x" + H; rooms.full ??= smoothTexture(); gl.bindTexture(gl.TEXTURE_2D, rooms.full); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    const top = Math.min(640, H); rooms.list ??= [1, 2, 2, 8, 8].map(() => ({ t: smoothTexture(), f: gl.createFramebuffer() }));
+    [1, 2, 2, 8, 8].forEach((by, i) => { const o = rooms.list[i]; o.h = Math.max(8, Math.round(top / by)); o.w = Math.max(8, Math.round((top / by) * (W / H))); gl.bindTexture(gl.TEXTURE_2D, o.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, o.w, o.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, o.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.t, 0); });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); return rooms;
+  }
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0); [0, 1, 2].forEach((i) => gl.enableVertexAttribArray(i));
 
   // Where things go. Tall screens: flowers above, code below. Wide screens: code on the right.
   function layout(w, h, reel) {
-    if (reel) { const u = w / 1080; return { unit: 212 * u, cx: w / 2, cy: 838 * u, code: { x: 92 * u, y: 1338 * u, w: w - 184 * u, h: h - 1338 * u, size: 29 * u, line: 45 * u, read: 2.1 }, head: { x: w / 2, y: 306 * u, size: 68 * u, wide: 850 * u } }; }
-    if (w / h > 1.05) { const cw = Math.min(w * 0.42, 640), size = clamp(cw / 34, 11, 17), sw = w - cw, unit = Math.min((h - 90) / 4.45, sw / 3.7); return { unit, cx: sw / 2, cy: h / 2 + unit * 0.06 + 34, code: { x: sw + size, y: h * 0.06, w: cw - size * 2, h: h * 0.88, size, line: size * 1.62, read: 6 }, form: { x: sw / 2, y: 22 } }; }
-    const ch = h * 0.31, size = clamp((w - 32) / 30.5, 10.5, 16), unit = Math.min((h - ch - 78) / 4.3, w / 3.35); return { unit, cx: w / 2, cy: 72 + (h - ch - 72) / 2, code: { x: Math.max(16, w / 2 - size * 15), y: h - ch, w: w - 32, h: ch, size, line: size * 1.55, read: 2 }, form: { x: w / 2, y: 16 } };
+    if (reel) { const u = w / 1080; return { unit: 230 * u, near: 1.72, cx: w / 2, cy: 748 * u, floor: 1296 * u, side: w, code: { x: 84 * u, y: 1392 * u, w: w - 168 * u, h: h - 1392 * u, size: 28 * u, line: 45 * u, read: 2.1 }, head: { x: w / 2, y: 238 * u, size: 64 * u, wide: 850 * u }, note: { x: w / 2, y: 1262 * u, size: 32 * u } }; }
+    if (w / h > 1.05) { const cw = Math.min(w * 0.42, 640), size = clamp(cw / 35, 9.5, 16), sw = w - cw, unit = Math.min((h - 130) / 4.45, sw / 3.7), head = clamp(h * 0.045, 20, 38); return { unit, near: 1.5, cx: sw / 2, cy: h / 2 + unit * 0.06 + 14, floor: h + 9, side: sw, code: { x: sw + size, y: h * 0.12, w: cw - size * 3, h: h * 0.8, size, line: size * 1.7, read: 5 }, head: { x: sw / 2, y: 30 + head, size: head, wide: sw * 0.9 }, form: { x: sw / 2, y: 22 }, note: { x: sw / 2, y: h - 22, size: clamp(h * 0.018, 12, 16) } }; }
+    const ch = h * 0.29, size = clamp((w - 28) / 33, 9.5, 15), top = h - ch - size * 2.8, unit = Math.min((top - 112) / 4.2, w / 3.35), cx = w / 2; return { unit, near: 1.75, cx, cy: 74 + (top - 34 - 74) / 2 + unit * 0.02, floor: top, side: w, code: { x: Math.max(14, cx - size * 16.5), y: h - ch, w: Math.min(w - 28, size * 33), h: ch, size, line: size * 1.6, read: 1.6 }, head: { x: cx, y: 24 + clamp(w * 0.06, 20, 30), size: clamp(w * 0.06, 20, 30), wide: w - 40 }, form: { x: cx, y: 18 }, note: { x: cx, y: top - 14, size: clamp(w * 0.034, 12, 15) } };
   }
   const colours = new Map(); recipe.blocks.forEach((b) => { const i = recipe.blocks.filter((x) => x.what === "plant").indexOf(b); colours.set(b, i < 0 ? vz.ink[1] : [].concat(scene.plants[i].ink).at(-1)); });
-  const tokens = recipe.lines.map((l) => { const o = []; l.replace(/(\/\/.*$)|("[^"]*"|`[^`]*`)|(#?\b\d*\.?\d+\b)|([A-Za-z_]\w*)|(\s+)|(.)/g, (m, com, str, num, id, sp, x, at) => { if (!sp) o.push([at, m, com ? "#6fa79d" : str ? "#ffd9b0" : num ? "#ffc56b" : /^(const|for|of|let)$/.test(m) ? "#8fd8c6" : id ? "#e6f3ec" : "#86b5ab"]); }); return o; });
+  const tokens = recipe.lines.map((l) => { const o = []; l.replace(/(\/\/.*$)|("[^"]*"|`[^`]*`)|(#?\b\d*\.?\d+\b)|([A-Za-z_]\w*)|(\s+)|(.)/g, (m, com, str, num, id, sp, x, at) => { if (!sp) o.push([at, m, com ? "#7d7a86" : str ? "#ffc9b8" : num ? "#ff9d86" : /^(const|for|of|let)$/.test(m) ? "#93a6ff" : id ? "#e9e6ee" : "#8a8794"]); }); return o; });
 
-  function draw({ w, h, px = 1, at, turn = 0, tilt = 0.17, time = 0, sway = 0, full = 0, scroll = Math.min(at, COUNT - 2), zoom = 1, headline = null, reel = false, tag = "", tagAlpha = 1, naming = false }) {
-    const box = layout(w, h, reel); box.unit *= zoom; const c = box.code, now = at; // `at` is the line of the recipe being read
+  function draw({ w, h, px = 1, at, turn = 0, tilt = 0.2, time = 0, sway = 0, scroll = Math.min(at, COUNT - 2), headline = null, note = null, reel = false, tag = "day001.mirshod.uz", glow = 1, naming = false, lap = 0 }) {
+    const box = layout(w, h, reel), c = box.code, now = at, wide = w / h > 1.05; // `at` is the line of the recipe being read
+    // ---- camera: close on the first flower, then back until the whole bouquet is in view
+    const near = 1 - smooth(OPEN, WIDE, at), away = mix(9, 5.2, near); tilt += 0.36 * near; turn += 0.22 * near;
+    { const [x, y, z] = heart, X = x * Math.cos(turn) + z * Math.sin(turn), Z = z * Math.cos(turn) - x * Math.sin(turn), Y = y * Math.cos(tilt) - Z * Math.sin(tilt), D = y * Math.sin(tilt) + Z * Math.cos(tilt), f = away / (away - D); box.unit *= Math.pow(box.near, near); box.cx -= X * f * box.unit * near; box.cy += (Y * f + 0.16) * box.unit * near; }
     // ---- words
-    ctx.setTransform(px, 0, 0, px, 0, 0);
-    const bg = ctx.createRadialGradient(box.cx, box.cy - box.unit * 0.5, 0, box.cx, box.cy - box.unit * 0.5, Math.max(w, h) * 0.62); bg.addColorStop(0, "#137068"); bg.addColorStop(0.45, "#0b4b48"); bg.addColorStop(1, "#05292a"); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "rgba(0,18,20,.30)"; ctx.beginPath(); ctx.ellipse(box.cx, box.cy - foot * box.unit * 0.985 + box.unit * 0.05, box.unit * 0.9, box.unit * 0.13, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = "rgba(2,26,28,.62)"; if (w / h > 1.05) ctx.fillRect(c.x - c.size, 0, w, h); else ctx.fillRect(0, c.y - c.line * 0.9, w, h);
-    ctx.save(); ctx.beginPath(); ctx.rect(0, c.y - c.line * 0.5, w, c.h + c.line); ctx.clip(); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.font = mono.replace("100px", c.size + "px"); const adv = ctx.measureText("0").width, y0 = c.y + (c.read - scroll) * c.line;
-    const live = naming ? { from: vb.from + ROUND, to: vb.to + ROUND } : recipe.blocks.find((b) => at >= b.from - 0.5 && at <= b.to + 1.5);
-    if (live) { ctx.globalAlpha = naming ? 0.3 : 0.2; ctx.fillStyle = colours.get(live) ?? vz.ink[1]; const a = y0 + live.from * c.line - c.line * 0.2, b = y0 + (live.to + 1) * c.line - c.line * 0.1; ctx.beginPath(); (ctx.roundRect ?? ctx.rect).call(ctx, c.x - c.size * 0.6, a, c.w + c.size * 1.2, b - a, c.size * 0.4); ctx.fill(); }
-    for (let row = Math.floor(scroll - c.read) - 1, end = row + c.h / c.line + 4; row < end; row++) { const i = ((row % ROUND) + ROUND) % ROUND, y = y0 + row * c.line; if (i >= COUNT) continue; const edge = smooth(-0.6, 0.9, (y - c.y) / c.line) * smooth(-0.3, 2.2, (c.y + c.h - y) / c.line), on = live && row >= live.from && row <= live.to; ctx.globalAlpha = edge * (on ? 1 : 0.62); let more = 0; for (const [x, s, col] of tokens[i]) { const t = said(s); ctx.fillStyle = on && col === "#e6f3ec" ? "#fff8ee" : col; ctx.fillText(t, c.x + (x + more) * adv, y + c.size); more += t.length - s.length; } }
-    ctx.restore(); ctx.globalAlpha = 1;
-    if (headline) for (const [text, alpha] of headline) if (alpha > 0.01) { ctx.globalAlpha = alpha; ctx.fillStyle = "#fff3e2"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; const L = text.split("\n"); ctx.font = `400 ${box.head.size}px ${serif}`; L.forEach((l, i) => ctx.fillText(l, box.head.x, box.head.y + i * box.head.size * 1.14)); ctx.globalAlpha = 1; }
-    if (tag) { ctx.font = mono.replace("100px", c.size * 1.06 + "px"); ctx.fillStyle = "#ffd978"; ctx.textAlign = "left"; ctx.globalAlpha = tagAlpha; ctx.fillText(tag, c.x, c.y - c.line * 1.25); ctx.globalAlpha = 1; }
+    ctx.setTransform(px, 0, 0, px, 0, 0); ctx.fillStyle = "#08070c"; ctx.fillRect(0, 0, w, h); ctx.textBaseline = "alphabetic";
+    const hair = "rgba(255,240,235,.13)", small = c.size * 0.94, bar = c.y - c.line * 1.05; ctx.fillStyle = hair; if (wide) ctx.fillRect(box.side, 0, 1, h); else ctx.fillRect(c.x, box.floor + c.line * 0.1, c.w, Math.max(1, c.size / 14));
+    ctx.font = mono.replace("100px", small + "px"); ctx.textAlign = "left"; ctx.fillStyle = "#f4eef0"; ctx.fillText(tag, c.x, bar + c.size * 0.55); ctx.textAlign = "right"; ctx.fillStyle = "#8a8794"; ctx.fillText(`${String(clamp(Math.floor(at) + 1, 1, COUNT)).padStart(2, "0")} / ${COUNT}`, c.x + c.w, bar + c.size * 0.55);
+    ctx.save(); ctx.beginPath(); ctx.rect(wide ? box.side + 1 : 0, c.y - c.line * 0.3, w, c.h + c.line); ctx.clip(); ctx.textAlign = "left"; ctx.font = mono.replace("100px", c.size + "px"); const adv = ctx.measureText("0").width, tx = c.x + adv * 3.4, y0 = c.y + (c.read - scroll) * c.line;
+    const round = lap * ROUND, on1 = naming ? vb : recipe.blocks.find((b) => at >= b.from - 0.5 && at <= b.to + 1.5), live = on1 && { from: on1.from + round, to: on1.to + round };
+    if (live) { ctx.fillStyle = colours.get(on1); const a = y0 + live.from * c.line - c.line * 0.06, b = y0 + (live.to + 1) * c.line - c.line * 0.2; ctx.fillRect(c.x + adv * 2.55, a, Math.max(2, c.size * 0.14), b - a); }
+    for (let row = Math.floor(scroll - c.read) - 1, end = row + c.h / c.line + 4; row < end; row++) { const i = ((row % ROUND) + ROUND) % ROUND, y = y0 + row * c.line; if (i >= COUNT) continue; const edge = smooth(-0.5, 0.8, (y - c.y) / c.line) * smooth(-0.3, 2.4, (c.y + c.h - y) / c.line), on = live && row >= live.from && row <= live.to; ctx.globalAlpha = edge * (on ? 0.7 : 0.3); ctx.fillStyle = "#8a8794"; ctx.fillText(String(i + 1).padStart(2, " "), c.x, y + c.size); ctx.globalAlpha = edge * (on ? 1 : 0.46); let more = 0; for (const [x, s, col] of tokens[i]) { const t = said(s); ctx.fillStyle = on && col === "#e9e6ee" ? "#ffffff" : col; ctx.fillText(t, tx + (x + more) * adv, y + c.size); more += t.length - s.length; } }
+    ctx.restore(); ctx.globalAlpha = 1; ctx.textAlign = "center";
+    if (headline) for (const [text, alpha] of headline) if (alpha > 0.01) { ctx.globalAlpha = alpha; ctx.fillStyle = "#fff6f2"; let size = box.head.size; const L = text.split("\n"); ctx.font = `500 ${size}px ${sans}`; const broad = Math.max(...L.map((l) => ctx.measureText(l).width)); if (broad > box.head.wide) { size *= box.head.wide / broad; ctx.font = `500 ${size}px ${sans}`; } L.forEach((l, i) => ctx.fillText(l, box.head.x, box.head.y + i * size * 1.16)); }
+    if (note && note[2] > 0.01) { const [text, typed, alpha] = note, n = Math.round(typed * text.length); ctx.globalAlpha = alpha; ctx.fillStyle = "#fff6f2"; ctx.font = mono.replace("100px", box.note.size + "px"); ctx.textAlign = "left"; const one = ctx.measureText("0").width, x = box.note.x - (text.length * one) / 2; ctx.fillText(text.slice(0, n), x, box.note.y); if (n < text.length || time % 1 < 0.5) { ctx.fillStyle = "#ff6a5c"; ctx.fillRect(x + n * one + one * 0.12, box.note.y - box.note.size * 0.82, one * 0.62, box.note.size); } }
+    ctx.globalAlpha = 1;
     // ---- flowers
-    const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, k = H / h; gl.viewport(0, 0, W, H); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, font);
-    const use = (P, block, grow, size) => { gl.useProgram(P.p); gl.uniform4f(P.u.uCam, turn, tilt, 9, time); gl.uniform4f(P.u.uFit, (2 * box.unit) / w, (2 * box.unit) / h, (2 * box.cx) / w - 1, 1 - (2 * box.cy) / h); gl.uniform4f(P.u.uCode, (2 * (c.x + adv / 2)) / w - 1, 1 - (2 * (y0 + block.from * c.line + c.size * 0.62)) / h, (2 * adv) / w, (-2 * c.line) / h); gl.uniform1f(P.u.uGrow, grow); gl.uniform1f(P.u.uSway, sway); P.pen = (letters) => gl.uniform4f(P.u.uPen, size, box.unit * k, letters, c.size * k * 0.95); };
+    const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, k = H / h; gl.viewport(0, 0, W, H); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, font);
+    let quiet = new Float32Array([9, 9, 0.1, 0.1, 9, 9, 0.1, 0.1]); const use = (P, block, grow, size) => { gl.useProgram(P.p); gl.uniform4f(P.u.uCam, turn, tilt, away, time); gl.uniform4f(P.u.uEdge, wide ? -3 : 1 - (2 * box.floor) / h, 0.05, wide ? (2 * box.side) / w - 1 : 3, 0.06); gl.uniform4fv(P.u.uHush ?? P.u["uHush[0]"], quiet); gl.uniform4f(P.u.uFit, (2 * box.unit) / w, (2 * box.unit) / h, (2 * box.cx) / w - 1, 1 - (2 * box.cy) / h); gl.uniform4f(P.u.uCode, (2 * (tx + adv / 2)) / w - 1, 1 - (2 * (y0 + (block.from + lap * ROUND) * c.line + c.size * 0.62)) / h, (2 * adv) / w, (-2 * c.line) / h); gl.uniform1f(P.u.uGrow, grow); gl.uniform1f(P.u.uSway, sway); P.pen = (letters) => gl.uniform4f(P.u.uPen, size, box.unit * k, letters, c.size * k * 0.95); };
     const paint = (P, m, letters = true) => { gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); [0, 1, 2].forEach((i) => gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 48, i * 16)); P.pen(0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.drawElements(gl.TRIANGLES, m.tris, gl.UNSIGNED_SHORT, 0); if (letters) m.late = true; };
     const letters = (P, m) => { gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); [0, 1, 2].forEach((i) => gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 48, i * 16)); P.pen(1); gl.drawArrays(gl.POINTS, 0, m.n); };
-    const growth = (b) => Math.max(full, clamp((now - b.from + 0.4) / SPAN)), size = CELL * 1.42;
+    const growth = (b, span = SPAN) => clamp((now - b.from + 0.4) / span), size = CELL * 1.42;
     for (const pass of [0, 1]) {
       const go = pass ? letters : paint; gl.depthMask(!pass);
       let g = growth(vb); if (g > 0) { use(still, vb, g, size * 1.1); gl.uniform3fv(still.u.uLow, rgb(vz.ink[0])); gl.uniform3fv(still.u.uTip, rgb(vz.ink[1])); go(still, vmesh); }
       for (const p of plants) {
-        g = growth(p.block) * (1 - p.pulse); if (g <= 0) continue;
+        g = growth(p.block, p.span) * (1 - p.pulse); if (g <= 0) continue;
         if (p.stem) { use(still, p.block, Math.min(1, g * 1.5), size); gl.uniform3fv(still.u.uLow, rgb("#0d5a3c")); gl.uniform3fv(still.u.uTip, rgb("#7fd08f")); go(still, p.stem); }
-        use(petal, p.block, g, size); const s = p.kind.petal; gl.uniform3fv(petal.u.uAt, [p.at[0], p.at[1], p.at[2]]); gl.uniformMatrix3fv(petal.u.uAim, false, p.aim); gl.uniform4f(petal.u.uShape, s.wide, s.tip, s.curl * RAD, s.cup); gl.uniform1f(petal.u.uFrill, s.frill ?? 0); gl.uniform3fv(petal.u.uLow, p.low); gl.uniform3fv(petal.u.uTip, p.tip); gl.uniform3fv(petal.u.uEye, p.eye); go(petal, p.mesh);
+        use(petal, p.block, g, size * p.pen); const s = p.kind.petal; gl.uniform3fv(petal.u.uAt, [p.at[0], p.at[1], p.at[2]]); gl.uniformMatrix3fv(petal.u.uAim, false, p.aim); gl.uniform4f(petal.u.uShape, s.wide, s.tip, s.curl * RAD, s.cup); gl.uniform1f(petal.u.uFrill, s.frill ?? 0); gl.uniform3fv(petal.u.uLow, p.low); gl.uniform3fv(petal.u.uTip, p.tip); gl.uniform3fv(petal.u.uEye, p.eye); go(petal, p.mesh);
       }
     }
+    { // loose petals
+      const F = falling, s = F.petal, m = new Float32Array(9), n = box.note, t = box.head, lines = headline ? Math.max(...headline.map(([l]) => l.split("\n").length)) : 1; quiet = new Float32Array([(2 * t.x) / w - 1, 1 - (2 * (t.y + (lines - 1.6) * t.size * 0.58)) / h, t.wide / w, ((lines + 0.7) * t.size * 1.1) / h, (2 * n.x) / w - 1, 1 - (2 * (n.y - n.size * 0.35)) / h, (n.size * 19) / w, (n.size * 2.4) / h]); use(petal, star.block, 1, size); gl.uniform4f(petal.u.uShape, s.wide, s.tip, s.curl * RAD, s.cup); gl.uniform1f(petal.u.uFrill, 0.03); gl.uniform1f(petal.u.uSway, 0); gl.uniform3fv(petal.u.uEye, star.eye);
+      for (const pass of [0, 1]) { gl.depthMask(!pass); for (const q of F.all) { const u = TAU * (time / 16), a = q.a + q.ta * u, b = q.b + q.tb * u, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), y = 3.3 - 6.6 * ((((q.y + (q.laps * time) / 16) % 1) + 1) % 1); m.set([ca, sa * cb, sa * sb, -sa, ca * cb, ca * sb, 0, -sb, cb]); const [low, tip] = tint[q.ink]; gl.uniform3f(petal.u.uAt, q.x + 0.3 * Math.sin(u * 2 + q.swing), y, q.z); gl.uniformMatrix3fv(petal.u.uAim, false, m); gl.uniform3fv(petal.u.uLow, low); gl.uniform3fv(petal.u.uTip, tip); (pass ? letters : paint)(petal, F.mesh); } }
+    }
     if (growth(vb) > 0.5) { use(label, vb, growth(vb), size); gl.uniform3fv(label.u.uLow, rgb(vz.ink[0])); gl.uniform3fv(label.u.uTip, rgb(vz.ink[1])); gl.uniform3fv(label.u.uName, rgb(vz.lettering)); gl.bindTexture(gl.TEXTURE_2D, nameTex); paint(label, band, false); }
-    gl.depthMask(true); return box;
+    // ---- light
+    const G = glowRooms(W, H), [half, a1, a2, b1, b2] = G.list; gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.bindTexture(gl.TEXTURE_2D, G.full); gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, W, H); gl.disable(gl.BLEND); gl.bindBuffer(gl.ARRAY_BUFFER, quad); [0, 1, 2].forEach((i) => gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 16, 0));
+    const go = (P, from, to, x, y, keep) => { gl.useProgram(P.p); gl.bindFramebuffer(gl.FRAMEBUFFER, to.f); gl.viewport(0, 0, to.w, to.h); gl.bindTexture(gl.TEXTURE_2D, from); gl.uniform1i(P.u.uFrom, 0); gl.uniform2f(P.u.uStep, x, y); if (P.u.uKeep) gl.uniform1f(P.u.uKeep, keep); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+    go(shrink, G.full, half, 1 / half.w, 1 / half.h, 1); go(shrink, half.t, a1, 1 / a1.w, 1 / a1.h, 0); go(blur, a1.t, a2, 1 / a1.w, 0); go(blur, a2.t, a1, 0, 1 / a1.h); go(shrink, a1.t, b1, 1 / b1.w, 1 / b1.h, 0); go(blur, b1.t, b2, 1 / b1.w, 0); go(blur, b2.t, b1, 0, 1 / b1.h);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_COLOR, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(shine.p); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b1.t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a1.t); gl.uniform1i(shine.u.uFrom, 0); gl.uniform1i(shine.u.uWide, 1);
+    const lit = layout(w, h, reel); gl.uniform4f(shine.u.uAura, ...rgb("#7a1230"), 0.34 * (0.75 + 0.25 * glow)); gl.uniform4f(shine.u.uAt, lit.cx / w, 1 - (lit.cy - lit.unit * 0.7) / h, w / lit.unit / 2.6, h / lit.unit / 2.6); gl.uniform2f(shine.u.uShine, 0.26 * glow, 0.5 * glow); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true); return box;
   }
   // which plant is under this point of the screen
   function find(x, y, w, h, turn, tilt) {
@@ -269,80 +317,77 @@ function createBouquet(gl, ctx, recipe, newCanvas, options = {}) {
     for (const p of plants) { if (p.kind.blades) continue; const [a, b, c] = p.at, X = a * Math.cos(turn) + c * Math.sin(turn), Z = c * Math.cos(turn) - a * Math.sin(turn), Y = b * Math.cos(tilt) - Z * Math.sin(tilt), f = 9 / (9 - Z), d = Math.hypot((x - box.cx) / box.unit - X * f, (box.cy - y) / box.unit - Y * f) / p.size; if (d < near) { near = d; best = p; } }
     return best;
   }
-  return { draw, layout, setName, find, plants, LAST, ROUND };
+  return { draw, layout, setName, find, plants, LAST, ROUND, COUNT, OPEN, WIDE, START: star.block.from - 1, NAME: vb.from };
 }
 </script>
 
 <script id="recipe">
 // A bouquet, written in code. Each petal is set
 // in the letters of the lines that draw it.
+const coral = ["#d8044c", "#ff6b74"]
+const peach = ["#e2431c", "#ffb98a"]
+const milk = ["#f0c4ba", "#fffaf5"]
+const sky = ["#2a35d8", "#8fa6ff"]
 
-const ember = "#ff5a2e", apricot = "#ffa85e"
-const butter = "#ffd84f", milk = "#fff6ea"
-const lilac = "#b59cff", mint = "#93e39a"
+const peony = {
+  rings: [[3, 8, .34], [5, 17, .47], [5, 28, .62],
+    [6, 42, .79], [7, 58, .96], [8, 76, 1.1]],
+  petal: { wide: .5, tip: .1, curl: -30,
+    cup: 1.25, frill: .025 },
+}
+plant(peony, { at: [0, .38, .85],
+  size: .8, ink: coral })
 
-vase({
-  tall: 1.2, wide: .86, ink: ["#1a37ad", "#5b8cff"],
-  text: "for you", lettering: milk,
-})
+// now a vase to put it in
+vase({ tall: 1.4, wide: .55, ink: sky,
+  text: "for you", lettering: "#ffffff" })
 
 const leaf = {
-  blades: [15, 16, 74, 1.2, 2.1],
-  petal: { wide: .1, tip: .5, curl: 40, cup: .9 },
+  blades: [19, 14, 80, 1.1, 1.95],
+  petal: { wide: .11, tip: .5, curl: 42, cup: .9 },
 }
-plant(leaf, { at: [0, -.85, -.2],
-  size: 1, ink: ["#0a6b46", mint] })
-
-// 90 petals on a sunflower spiral
-const dahlia = {
-  spiral: [90, 3, 106, .3, 1],
-  petal: { wide: .22, tip: .5, curl: 16, cup: 1.5 },
-}
-plant(dahlia, { at: [.02, .2, .8],
-  size: .84, ink: ["#c4121f", ember] })
+plant(leaf, { at: [0, -.75, -.15],
+  size: 1, ink: ["#0b4a3a", "#5fc79a"] })
 
 const larkspur = {
   spike: [70, 1.5, 84, .34, .12], face: 0,
   petal: { wide: .46, tip: .2, curl: -36, cup: .8 },
 }
-plant(larkspur, { at: [-.6, .62, -.35],
-  size: 1, ink: ["#5b3bd1", lilac] })
-plant(larkspur, { at: [.78, .55, -.4],
-  size: .95, ink: ["#5b3bd1", lilac] })
+plant(larkspur, { at: [-.5, .66, -.4],
+  size: 1.05, ink: sky })
+plant(larkspur, { at: [.74, .6, -.45],
+  size: .96, ink: sky })
 
 const ranunculus = {
   rings: [[3, 5, .4], [5, 12, .5], [6, 24, .62],
     [7, 40, .76], [8, 58, .9], [8, 78, 1]],
   petal: { wide: .5, tip: .2, curl: -34, cup: 1 },
 }
-plant(ranunculus, { at: [-1, -.08, .5],
-  size: .62, ink: ["#f2601a", apricot] })
-plant(ranunculus, { at: [.74, .98, .4],
-  size: .56, ink: ["#f2601a", apricot] })
+plant(ranunculus, { at: [-1.02, .16, .45],
+  size: .64, ink: peach })
+plant(ranunculus, { at: [.76, 1.06, .3],
+  size: .6, ink: peach })
+plant(peony, { at: [-.66, 1.04, .2],
+  size: .62, ink: coral })
+plant(peony, { at: [.58, -.3, .8],
+  size: .44, ink: coral })
 
 const anemone = {
   rings: [[6, 70, .94], [6, 82, 1]], eye: [60, .24],
   petal: { wide: .46, tip: .2, curl: -16, cup: .7 },
 }
-plant(anemone, { at: [-.6, .98, .45], size: .66,
-  ink: ["#e8bfb4", milk], eye: "#3a1238" })
-plant(anemone, { at: [1.02, -.02, .55], size: .64,
-  ink: ["#e8bfb4", milk], eye: "#3a1238" })
-
-const tulip = {
-  rings: [[3, 15, 1], [3, 22, 1.04]], face: .15,
-  petal: { wide: .48, tip: .42, curl: -26, cup: 1.3 },
-}
-plant(tulip, { at: [.1, 1.12, -.05],
-  size: .78, ink: ["#ff9a1c", butter] })
-plant(tulip, { at: [-1.2, .5, -.1],
-  size: .66, ink: ["#ff9a1c", butter] })
+plant(anemone, { at: [1.06, .22, .5],
+  size: .68, ink: milk, eye: "#3b1650" })
+plant(anemone, { at: [.06, 1.38, -.05],
+  size: .62, ink: milk, eye: "#3b1650" })
+plant(anemone, { at: [-.54, -.3, .85],
+  size: .46, ink: milk, eye: "#3b1650" })
 </script>
 <script id="page">
 (async () => {
   const $ = (id) => document.getElementById(id), words = $("words"), flowers = $("flowers"), gift = $("gift"), input = $("to"), button = gift.querySelector("button");
   const query = new URLSearchParams(location.search), given = [...(query.get("to") ?? "").trim()].slice(0, 14).join(""), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  try { await Promise.race([Promise.all([document.fonts.load('600 20px "JetBrains Mono"'), document.fonts.load('400 20px "Young Serif"', "for you " + given)]), new Promise((ok) => setTimeout(ok, 2500))]); } catch { /* system fonts will do */ }
+  try { await Promise.race([Promise.all([document.fonts.load('600 20px "JetBrains Mono"'), document.fonts.load("500 20px Onest", "for you " + given)]), new Promise((ok) => setTimeout(ok, 2500))]); } catch { /* system fonts will do */ }
   const gl = flowers.getContext("webgl", { antialias: true, alpha: true }), newCanvas = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
   let b; try { b = createBouquet(gl, words.getContext("2d"), readRecipe($("recipe").textContent), newCanvas); } catch (e) { console.error(e); $("sorry").hidden = false; gift.hidden = true; return; }
   flowers.addEventListener("webglcontextlost", (e) => e.preventDefault()); flowers.addEventListener("webglcontextrestored", () => location.reload());
@@ -357,17 +402,17 @@ plant(tulip, { at: [-1.2, .5, -.1],
   // ---- the name on the vase
   const show = (name) => b.setName(name ? "for " + name : scene.vase.text);
   const link = (name) => location.origin + location.pathname + (name ? "?to=" + encodeURIComponent(name) : "");
-  if (given) { show(given); input.hidden = gift.querySelector("label").hidden = true; button.textContent = "Make one for someone"; }
+  if (given) { show(given); gift.classList.add("sent"); input.hidden = gift.querySelector("label").hidden = true; button.textContent = "Make one for someone"; }
   input.addEventListener("input", () => { show(input.value.trim()); button.textContent = "Copy link"; });
   gift.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (input.hidden) { input.hidden = gift.querySelector("label").hidden = false; button.textContent = "Copy link"; input.focus(); return; }
+    if (input.hidden) { gift.classList.remove("sent"); input.hidden = gift.querySelector("label").hidden = false; button.textContent = "Copy link"; input.focus(); return; }
     const name = input.value.trim(); if (!name) { input.focus(); return; }
     try { await navigator.clipboard.writeText(link(name)); button.textContent = "Copied"; } catch { history.replaceState(null, "", link(name)); button.textContent = "Link is above"; }
   });
 
   // ---- turn the vase, scroll the code, tap a flower
-  let at = still ? b.LAST : -1, spin = 0, speed = 0, handsOff = 0, idle = 0, held = null;
+  let at = still ? b.LAST : b.START, scroll = at, pace = 0, rest = 0, done = 0, born = 0, met = still, spin = 0, speed = 0, handsOff = 0, idle = 0, held = null;
   const inCode = (x, y) => { const c = b.layout(w, h).code; return w / h > 1.05 ? x > c.x - c.size : y > c.y - c.line; };
   const read = (lines) => { at = clamp(Math.min(at, b.LAST) + lines, -1, b.LAST); handsOff = performance.now() + 2200; };
   flowers.addEventListener("wheel", (e) => { e.preventDefault(); read((e.deltaMode ? e.deltaY : e.deltaY / 40)); }, { passive: false });
@@ -381,11 +426,15 @@ plant(tulip, { at: [-1.2, .5, -.1],
   function tick(t) {
     const dt = Math.min(0.05, (t - last) / 1000), real = t - last; last = t;
     if (real > 30 && real < 200) { if (++slow > 45 && sharp > 1) { sharp = Math.max(1, sharp - 0.5); slow = 0; fit(); } } else slow = Math.max(0, slow - 1);
-    if (!still && !held?.code && t > handsOff && at < b.LAST) at = Math.min(b.LAST, at + dt * 6.2);
+    // the first flower opens, a short look at it, then the camera moves back and the others follow
+    born ||= t; if (!still && !held?.code && t > handsOff && at < b.LAST) { if (at < b.OPEN) { at = Math.min(b.OPEN, at + dt * 3.2); pace = 0; rest = 0; } else if (rest < 0.8) rest += dt; else { pace = Math.min(6.2, pace + dt * 6.2); at = Math.min(b.LAST, at + dt * pace); } } else pace = 0;
+    done = at >= b.LAST ? done + dt : 0; if (!met && at > b.WIDE + 5) met = true; gift.classList.toggle("later", !met);
+    const naming = document.activeElement === input, to = naming ? b.NAME : Math.min(at, b.COUNT - 2); scroll = still ? to : scroll + (to - scroll) * (1 - Math.exp(-dt * (naming || done > 0.5 ? 6 : 30)));
     if (!held) { spin += speed * dt * 60; speed *= Math.pow(0.02, dt); if (t - idle > 4000) spin += (Math.round(spin / TAU) * TAU - spin) * (1 - Math.pow(0.35, dt)); } // turns the name back to the front
     for (const p of b.plants) if (p.tapped) { const s = (t - p.tapped) / 1000; p.pulse = s < 0.7 ? smooth(0, 0.7, s) : 1 - clamp((s - 0.9) / 1.7); if (s > 2.6) { p.pulse = 0; p.tapped = 0; } }
-    const s = t / 1000; turnNow = spin + (still ? 0 : 0.32 * Math.sin(s * 0.45));
-    b.draw({ w, h, px, at, turn: turnNow, time: s, sway: still ? 0 : 0.012 * Math.sin(s * 0.9) });
+    const s = (t - born) / 1000; turnNow = spin + (still ? 0 : 0.32 * Math.sin(s * 0.45));
+    const hello = met ? 0 : smooth(0.1, 0.8, s) * (1 - smooth(b.WIDE, b.WIDE + 4, at)), first = given ? "For " + given : "Watch this code\nturn into flowers";
+    b.draw({ w, h, px, at, turn: turnNow, time: still ? 0 : s, sway: still ? 0 : 0.012 * Math.sin(s * 0.9), scroll, naming, headline: [[w / h > 1.05 ? first.replace("\n", " ") : first, hello]], note: ["with love, line by line", still ? 1 : clamp((done - 0.3) / 1.3), at >= b.LAST ? 1 : 0], glow: 1 + 0.9 * smooth(0, 0.5, done) * (1 - smooth(0.6, 2.4, done)) });
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);

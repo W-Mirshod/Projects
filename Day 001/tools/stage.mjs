@@ -7,7 +7,7 @@ import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export function openStage(w, h, { over = 2, options = {} } = {}) {
   const f = (n, a) => GlobalFonts.registerFromPath(path.join(root, 'fonts', n), a);
-  f('jetbrains-mono-latin-600-normal.woff2', 'JetBrains Mono'); f('young-serif-latin-400-normal.woff2', 'Young Serif');
+  f('jetbrains-mono-latin-600-normal.woff2', 'JetBrains Mono'); for (const n of ['latin', 'latin-ext', 'cyrillic']) f(`onest-${n}-500-normal.woff2`, 'Onest');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), script = (id) => html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</script>`))[1];
   const gl = createRequire(import.meta.url)('gl')(w * over, h * over, { preserveDrawingBuffer: true, premultipliedAlpha: true }); if (!gl) throw new Error('No WebGL here. Run it with xvfb-run.');
   gl.getExtension('OES_element_index_uint');
