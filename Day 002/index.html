@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a2e">
+<title>Day 002: a whale above the clouds</title>
+<meta name="description" content="A glowing whale swims through a sea of clouds and writes a name in the sky. All of it is code. Add a name and send it to someone.">
+<meta property="og:title" content="A whale above the clouds">
+<meta property="og:description" content="It writes a name in the sky. Add one and send it to someone.">
+<meta property="og:image" content="https://day002.mirshod.uz/preview.jpg">
+<meta property="og:url" content="https://day002.mirshod.uz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1a2e'/%3E%3Cpath d='M4 20c6-10 16-10 24-2-7 6-16 8-24 2z' fill='%2359cdf5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<canvas id="scene" tabindex="0" role="img" aria-label="A glowing whale swims through a sea of clouds at sunset. Sparks that it leaves behind write a name in the sky. Drag, or use the arrow keys, to look around."></canvas>
+<main>
+  <form id="gift">
+    <label class="hide" for="to">A name for the sky</label>
+    <input id="to" name="to" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Type a name">
+    <button>Copy link</button>
+  </form>
+  <div id="code" tabindex="0" role="region" aria-label="The code that draws this scene"></div>
+</main>
+<p id="sorry" hidden>This browser can't draw the scene. Try a newer one, or a newer phone.</p>
+<noscript><p id="sorry">This scene is made by code, so it needs JavaScript.</p></noscript>
+<script type="module" src="page.js"></script>
+</body>
+</html>

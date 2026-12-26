@@ -1,0 +1,33 @@
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Geologica; font-weight: 300; src: url(fonts/geologica-cyrillic-ext-300-normal.woff2) format("woff2"); unicode-range: U+0460-0489, U+0492-04AF, U+04B2-052F; }
+@font-face { font-family: Geologica; font-weight: 300; src: url(fonts/geologica-cyrillic-300-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Geologica; font-weight: 300; src: url(fonts/geologica-latin-ext-300-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: Geologica; font-weight: 300; src: url(fonts/geologica-latin-300-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #0b1a2e; color: #fff; font: 300 16px/1.3 Geologica, system-ui, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: 0; }
+canvas.held { cursor: grabbing; }
+main { position: fixed; inset: auto 0 0; --side: max(5vw, env(safe-area-inset-left)); }
+form { display: flex; gap: 10px; width: min(420px, 100%); padding: 0 var(--side) 16px; }
+input, button { height: 46px; font: inherit; color: inherit; border: 1px solid #ffffff3d; border-radius: 23px; background: #0a162659; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); outline: 0; transition: background .2s, border-color .2s; }
+input { flex: 1; min-width: 0; padding: 0 20px; }
+input::placeholder { color: #ffffffd0; opacity: 1; }
+input:hover, input:focus { border-color: #ffffffa0; background: #0a162690; }
+button { padding: 0 20px; border-color: transparent; background: #fff; color: #0b1a2e; cursor: pointer; white-space: nowrap; }
+button:hover { background: #e3f4ff; }
+button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#code { height: 34vh; height: 34svh; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 1.3em var(--side) 4em; border-top: 1px solid #ffffff2b; background: #070d17c9; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); font: 400 clamp(10px, 3.12vw, 15px)/1.75 "JetBrains Mono", ui-monospace, monospace; outline: 0; }
+#code::-webkit-scrollbar { display: none; }
+#code:focus-visible { border-color: #fff; }
+#code span { display: block; white-space: pre; min-height: 1.75em; opacity: .58; transition: opacity .4s; }
+#code .on { opacity: 1; }
+#code i { font-style: normal; color: #ffc98f; }
+#code .note { color: #a9d9ee; }
+@media (min-aspect-ratio: 1/1) {
+  main { inset: auto auto 0 0; width: min(46vw, 640px); --side: max(28px, env(safe-area-inset-left)); }
+  #code { border-right: 1px solid #ffffff2b; border-radius: 0 18px 0 0; font-size: clamp(10px, min(1.36vw, 2vh), 15px); }
+}
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#sorry { position: fixed; inset: 0; z-index: 2; padding: 24px; background: #0b1a2e url(preview.jpg) center / cover; text-shadow: 0 1px 12px #000; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
