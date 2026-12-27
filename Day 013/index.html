@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d14">
+<title>Day 013: neon rain street</title>
+<meta name="description" content="A rainy street full of neon, drawn by code. The view sinks to a puddle and goes through it, into the street that was its reflection. Put your own name in lights.">
+<meta property="og:title" content="A street on both sides of a puddle">
+<meta property="og:description" content="Put your name in neon over a rainy street, then watch it in the puddles.">
+<meta property="og:image" content="https://day013.mirshod.uz/preview.jpg">
+<meta property="og:url" content="https://day013.mirshod.uz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0d14'/%3E%3Cg fill='none' stroke-width='3'%3E%3Cpath d='M6 16a10 10 0 0 1 20 0' stroke='%23ff5c86'/%3E%3Cpath d='M6 20a10 8 0 0 0 20 0' stroke='%2386c4ff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<canvas id="scene" tabindex="0" role="img" aria-label="A narrow street at night in the rain, full of neon signs that shine again in the puddles. The view sinks to the water, turns over and comes out in the reflection. Drag, or use the arrow keys, to look around."></canvas>
+<main>
+  <form id="sign" autocomplete="off">
+    <label for="word">Your name in neon</label>
+    <input id="word" maxlength="12" placeholder="Type it here" enterkeyhint="done" spellcheck="false" autocapitalize="characters">
+    <button id="share" type="button" hidden>Copy link</button>
+  </form>
+  <div id="code" tabindex="0" role="region" aria-label="The code that draws this scene"></div>
+</main>
+<p class="sorry" id="sorry" hidden>This browser can't draw the street. Try a newer one, or a newer phone.</p>
+<noscript><p class="sorry">This street is made by code, so it needs JavaScript.</p></noscript>
+<script type="module" src="page.js"></script>
+</body>
+</html>
