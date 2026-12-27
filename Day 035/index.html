@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c120d">
+<title>Day 035: sand to chip</title>
+<meta name="description" content="One grain of sand melts, grows into a silicon crystal, becomes a mirror, and light prints a city on it. All of it is code. Draw your own chip and watch it rise.">
+<meta property="og:title" content="From a grain of sand to a chip">
+<meta property="og:description" content="Melt it, slice it, print it with light. Then draw your own chip and watch it rise.">
+<meta property="og:image" content="https://day035.mirshod.uz/preview.jpg">
+<meta property="og:url" content="https://day035.mirshod.uz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c120d'/%3E%3Cpath d='M11 4v24M16 4v24M21 4v24M4 11h24M4 16h24M4 21h24' stroke='%23ffaa68' stroke-width='2'/%3E%3Crect x='8' y='8' width='16' height='16' rx='2' fill='%23f2e6d8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/big-shoulders-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<canvas id="scene" tabindex="0" role="img" aria-label="A grain of sand rises from a beach at sunrise and melts. A silicon crystal grows out of the melt, is sliced into mirrors, and light prints a chip on one of them. The chip rises like a city, then lies on the sand. Drag, or use the arrow keys, to look around. Tap, or press Space, to stop and start."></canvas>
+<h1 id="words">Every chip starts as sand</h1>
+<main>
+  <nav id="steps" aria-label="Steps"></nav>
+  <div id="code" tabindex="0" role="region" aria-label="The code that draws this scene"></div>
+  <div id="tools">
+    <button id="open">Draw your own chip</button>
+    <button id="share" class="quiet" hidden>Copy link</button>
+  </div>
+</main>
+<dialog id="draw" aria-labelledby="ask">
+  <h2 id="ask">Draw your own chip</h2>
+  <p>Every square you fill becomes a block of the city.</p>
+  <div id="grid" tabindex="0" role="application" aria-label="Drawing grid, 12 by 12. Move with the arrow keys and fill with Space."></div>
+  <div class="row">
+    <button id="print">Print it</button>
+    <button id="clear" class="quiet">Clear</button>
+    <button id="close" class="quiet">Cancel</button>
+  </div>
+</dialog>
+<p id="sorry" hidden>This browser can't draw the scene. Try a newer one, or a newer phone.</p>
+<noscript><p id="sorry">This scene is made by code, so it needs JavaScript.</p></noscript>
+<script type="module" src="page.js"></script>
+</body>
+</html>
