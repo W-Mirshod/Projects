@@ -1,0 +1,33 @@
+@font-face { font-family: "Victor Mono"; font-weight: 500; src: url(fonts/victor-mono-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Yeseva One"; font-weight: 400; src: url(fonts/yeseva-one-latin-400-normal.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #0b0f11; color: #fff4e2; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: 0; transition: opacity .24s; -webkit-tap-highlight-color: transparent; }
+canvas.held { cursor: grabbing; }
+canvas.dark { opacity: 0; }
+main { position: fixed; inset: auto 0 0; --side: max(5vw, env(safe-area-inset-left)); --glow: 0; pointer-events: none; }
+#say { padding: 0 var(--side) 14px; font: 400 clamp(25px, 8vw, 40px)/1.12 "Yeseva One", Georgia, serif; text-shadow: 0 1px 16px #0a0708, 0 0 5px #0a0708b0; opacity: 0; transition: opacity .25s; }
+#say.on { opacity: 1; }
+.desk { pointer-events: auto; display: flex; flex-wrap: wrap; gap: 8px; padding: 0 var(--side) 14px; }
+.desk button { min-height: 46px; padding: 0 14px; border: 1px solid #ffb25f; border-radius: 23px; background: #ffb25f; color: #1a0d04; font: 500 14px/1.2 "Victor Mono", ui-monospace, monospace; cursor: pointer; }
+.desk #back { background: #0b0f11b0; color: #fff4e2; border-color: #fff4e266; }
+.desk button:focus-visible, #code:focus-visible { outline: 2px solid #fff4e2; outline-offset: 2px; }
+.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+canvas:focus-visible ~ main .desk { box-shadow: inset 0 2px #fff4e2; }
+#code { pointer-events: auto; position: relative; height: 32vh; height: 32svh; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 1.2em var(--side) 4em; border-top: 2px solid rgb(255 140 50 / calc(.3 + .7 * var(--glow))); background: #0a0d0ee6; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); font: 500 clamp(10px, 3.05vw, 15px)/1.65 "Victor Mono", ui-monospace, monospace; font-variant-ligatures: none; }
+#code::-webkit-scrollbar { display: none; }
+#code span { display: block; white-space: pre; min-height: 1.65em; opacity: .6; transition: opacity .35s; }
+#code .on { opacity: 1; }
+#code b { font-weight: 500; color: #68d6be; }
+#code i { font-style: normal; color: #ffb260; }
+#code .note { color: #ffce96; }
+@media (min-aspect-ratio: 1/1) {
+  main { inset: auto auto 0 0; width: min(42vw, 600px); --side: max(28px, env(safe-area-inset-left)); }
+  #say { font-size: clamp(24px, min(3.3vw, 6.4vh), 50px); }
+  #code { border-right: 1px solid #ffffff20; font-size: clamp(10px, min(1.3vw, 2vh), 15px); }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 460px) { #say { display: none; } #code { height: 44vh; } }
+.sorry { position: fixed; inset: 0; z-index: 2; padding: 24px; background: #0b0f11 url(preview.jpg) center / cover; font: 400 26px/1.15 "Yeseva One", Georgia, serif; text-shadow: 0 1px 12px #000; }
+@media (max-aspect-ratio: 1/1) { .sorry { background: #0b0f11 url(preview.jpg) center 35% / auto 46% no-repeat; } }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

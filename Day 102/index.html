@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f11">
+<title>Day 102: planet seed</title>
+<meta name="description" content="A seed cracks open in space and grows into a whole living planet, drawn live by code. Grow a new one of your own.">
+<meta property="og:title" content="What if a planet grew from a seed?">
+<meta property="og:description" content="Watch it grow, then grow a planet of your own.">
+<meta property="og:image" content="https://day102.mirshod.uz/preview.jpg">
+<meta property="og:url" content="https://day102.mirshod.uz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f11'/%3E%3Cpath d='M16 4c7 5 9 10 9 14a9 9 0 0 1-18 0c0-4 2-9 9-14z' fill='%23a8552a'/%3E%3Cpath d='m16 5-2 7 4 4-3 5 2 6' fill='none' stroke='%23ffd27a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<canvas id="scene" tabindex="0" role="img" aria-label="A brown seed with glowing cracks bursts open in space. A ball of lava grows out of it, cools into mountains, fills with seas and turns green, until it is a whole living planet. Then it sends out the next seed. Drag, or use the arrow keys, to look around."></canvas>
+<main>
+  <p id="say" aria-hidden="true"></p>
+  <div class="desk">
+    <button id="grow" type="button">Grow a new planet</button>
+    <button id="back" type="button" hidden>Back to the film</button>
+  </div>
+  <p id="news" class="quiet" role="status"></p>
+  <div id="code" tabindex="0" role="region" aria-label="The code that draws this scene"></div>
+</main>
+<p class="sorry" id="sorry" hidden>This browser can't draw the scene. Try a newer one, or a newer phone.</p>
+<noscript><p class="sorry">This scene is made by code, so it needs JavaScript.</p></noscript>
+<script type="module" src="page.js"></script>
+</body>
+</html>
