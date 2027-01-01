@@ -1,0 +1,41 @@
+@font-face { font-family: "Reddit Mono"; font-weight: 400; src: url(fonts/reddit-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Reddit Mono"; font-weight: 500; src: url(fonts/reddit-mono-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Oxanium; font-weight: 600; src: url(fonts/oxanium-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Oxanium; font-weight: 700; src: url(fonts/oxanium-latin-700-normal.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #060a14; color: #fafcff; }
+body { --side: max(5vw, env(safe-area-inset-left)); --tint: 214 228 255; --hit: 0; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: 0; -webkit-tap-highlight-color: transparent; }
+canvas:active { cursor: grabbing; }
+#top { position: fixed; inset: 0 0 auto; padding: max(16px, env(safe-area-inset-top)) var(--side) 0; pointer-events: none; font: 600 clamp(12px, 3.3vw, 15px)/1.3 Oxanium, system-ui, sans-serif; text-shadow: 0 1px 10px #000c; }
+#hint { transition: opacity .5s; padding-bottom: 10px; }
+#layers { display: flex; flex-wrap: wrap; gap: 7px; pointer-events: auto; }
+#layers button { min-height: 40px; padding: 3px 12px 0; display: flex; align-items: center; gap: 7px; font: inherit; color: inherit; background: #0a1120a6; border: 1px solid #ffffff2b; border-radius: 9px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#layers button::before { content: ""; width: 9px; height: 9px; margin-top: -3px; border-radius: 50%; background: rgb(var(--dot)); box-shadow: 0 0 9px rgb(var(--dot)); }
+#layers button[aria-pressed=true] { border-color: rgb(var(--dot)); background: rgb(var(--dot) / .26); }
+#layers button:focus-visible, canvas:focus-visible ~ #top #hint { outline: 2px solid #fff; outline-offset: 2px; }
+main { position: fixed; inset: auto 0 0; pointer-events: none; text-shadow: 0 1px 18px #000d, 0 0 6px #000b; }
+#say { padding: 0 var(--side); min-height: 1.15em; font: 700 clamp(22px, 6.7vw, 40px)/1.15 Oxanium, system-ui, sans-serif; }
+#read { padding: 4px var(--side) 12px; min-height: 2.7em; font: 600 clamp(13px, 3.6vw, 18px)/1.35 Oxanium, system-ui, sans-serif; }
+#count { padding: 12px var(--side) 4px; border-top: 2px solid rgb(var(--tint) / calc(.4 + .6 * var(--hit))); background: #070b14; font: 600 clamp(13px, 3.4vw, 17px)/1.2 Oxanium, system-ui, sans-serif; color: #97a1b1; text-shadow: none; }
+#count b { font-weight: 700; font-size: 1.22em; color: rgb(var(--tint)); font-variant-numeric: tabular-nums; }
+#code { pointer-events: auto; height: 29vh; height: 29svh; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding: .6em var(--side) 4em; background: #070b14; font: 400 clamp(10px, 2.95vw, 15px)/1.65 "Reddit Mono", ui-monospace, monospace; text-shadow: none; outline: 0; }
+#code::-webkit-scrollbar { display: none; }
+#code:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
+#code span { display: block; white-space: pre; min-height: 1.65em; opacity: .62; transition: opacity .3s; }
+#code .on { opacity: 1; }
+#code i { font-style: normal; color: #ffbe6c; }
+#code b { font-weight: 400; color: #7eccff; }
+#code em { font-style: normal; color: #96c4b2; }
+@media (min-aspect-ratio: 1/1) {
+  body { --side: max(28px, env(safe-area-inset-left)); }
+  #top { right: auto; width: min(46vw, 640px); font-size: clamp(12px, 1.2vw, 15px); }
+  main { inset: auto auto 0 0; width: min(44vw, 600px); }
+  #say { font-size: clamp(22px, 3vw, 40px); } #read, #count { font-size: clamp(13px, 1.4vw, 18px); }
+  #count, #code { border-right: 1px solid #ffffff1f; }
+  #code { height: 34svh; font-size: clamp(10px, min(1.3vw, 2vh), 15px); }
+}
+@media (max-height: 460px) { #hint { display: none; } #read { min-height: 0; padding-bottom: 6px; } #count { display: none; } }
+.sorry { position: fixed; inset: 0; z-index: 2; padding: 24px; background: #060a14 url(preview.jpg) center / cover; font: 700 22px/1.25 Oxanium, system-ui, sans-serif; text-shadow: 0 1px 12px #000, 0 0 4px #000; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
